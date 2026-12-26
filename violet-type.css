@@ -1,0 +1,62 @@
+/* 紫色版排印。保留各组件原有的响应式字号及手写字。 */
+:root {
+  --reading: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --metadata: SFMono-Regular, "Roboto Mono", "Cascadia Mono", "Courier New", var(--reading);
+}
+body, .intro-skip, .proof strong span, .case-options button, .topbar a {
+  font-family: var(--reading);
+  font-kerning: normal;
+}
+.brand-en, .nav span, .topbar, .eyebrow, .section-heading > span, .art-label,
+.employer-head span, .employer-head>b, .disclosure-index, .project-no,
+.project-role, .campus-side span, .proof strong, .intro-caption, .priority-list dt {
+  font-family: var(--metadata);
+  font-variant-numeric: tabular-nums;
+}
+.brand {letter-spacing:.03em}
+.brand-en {letter-spacing:.035em;font-weight:500}
+.nav a {letter-spacing:.045em;font-weight:700}
+.nav span, .project-no, .disclosure-index, .priority-list dt {font-weight:700;letter-spacing:.015em}
+.topbar, .section-heading>span, .eyebrow, .intro-caption, .art-label {
+  font-weight:700;letter-spacing:.07em;
+}
+.topbar a {font-weight:600;letter-spacing:.02em}
+.employer-head span, .project-role, .campus-side span {letter-spacing:.01em;font-weight:500}
+.proof strong, .employer-head>b {font-weight:700;letter-spacing:-.035em;line-height:1.15}
+.proof strong span {font-weight:500;letter-spacing:0}
+.hero-lead {font-weight:600;line-height:1.55;letter-spacing:-.015em}
+.hero-desc, .section-heading p, .disclosure-body>p, .project-body p, .case-content p,
+#charity .project-results, .campus-side p, .campus-body p {
+  line-height:1.7;letter-spacing:normal;font-weight:400;text-wrap:pretty;
+}
+.hero-desc {margin-top:18px}
+.hero-meta {margin-top:32px;line-height:1.5}
+.section-heading h2 {font-weight:700;letter-spacing:-.035em;line-height:1.15;margin-block:12px 15px}
+.section-heading p {margin-bottom:42px}
+.employer-head h3, .disclosures summary strong, .project-summary strong,
+#abilities .ability-grid strong, .case-content h4 {
+  letter-spacing:-.02em;line-height:1.32;font-weight:700;
+}
+.project-results h4 {margin-block:27px 9px}
+.project-results p {margin-bottom:12px}
+.project-summary small, .disclosures summary small, .ability-grid small, .artifact-grid figcaption {
+  letter-spacing:normal;line-height:1.5;
+}
+.open-cue {letter-spacing:.02em}
+@media(max-width:680px){
+  .nav a {letter-spacing:0}
+  .section-heading p {margin-bottom:32px}
+  .eyebrow {letter-spacing:.045em}
+}
+/* 单独扩大轮廓，容器宽度保持不变，避免 cqw 手写字号联动。 */
+.side-copy.speech-bubble {background:none}
+.side-copy.speech-bubble::before {
+  content:"";position:absolute;inset:-3% -5% -7%;pointer-events:none;
+  background:url("assets/speech-bubble-handdrawn.png") center / 100% 100% no-repeat;
+}
+@media(max-width:900px){
+  .side-copy.speech-bubble::before {inset:-2% -4% -6%}
+}
+@media(max-width:410px){
+  .nav {gap:clamp(4px,calc(25vw - 75px),20px);justify-content:space-between}
+}

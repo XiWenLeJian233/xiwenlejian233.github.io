@@ -6,102 +6,511 @@
   <meta name="description" content="陈嘉贝的个人主页：实习项目、校园工作与个人能力。">
   <title>个人网页</title>
   <script>document.documentElement.classList.add('js')</script>
+  <script>
+(()=>{
+const root=document.documentElement,q=new URLSearchParams(location.search),auto=true,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(location.hash||auto&&reduce){root.classList.add('intro-done');return}
+const lite=auto&&(q.has('lite')||navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2);
+const boot=window.ipBoot={auto,reduce,lite,close(){
+ clearTimeout(boot.guard);root.classList.add('intro-done');root.classList.remove('ip-landing');root.style.removeProperty('--ip-arrived');document.getElementById('intro-stage')?.remove();document.querySelector('.shell')?.removeAttribute('inert');delete window.ipBoot
+}};
+boot.deadline=2000; // Navigation-relative, independent of the 2700 ms playback clock.
+boot.guard=setTimeout(boot.close,auto?Math.max(0,boot.deadline-performance.now()):12000);
+if(!lite){
+ const atlas=boot.atlas=new Image();atlas.decoding='async';atlas.fetchPriority='high';atlas.src=auto?'ip-intro/greet.webp':'ip-intro/rotation.webp';
+ boot.ready=atlas.decode().then(()=>true,()=>false);
+}
+})();
+</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact.css">
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="showcase.css">
   <link rel="stylesheet" href="a-violet.css">
   <link rel="stylesheet" href="intro.css">
-</head>
+  <link rel='stylesheet' href='charity.css'>
+  <script src='charity.js' defer></script>
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    #comics .phone-stage{mask-image:none;padding-block:22px 30px}
+    #comics .swiper-slide{opacity:1;perspective:none}
+    #comics .handset{
+      background:linear-gradient(145deg,#f5f7f8,#e3e8eb);border:0;border-radius:12% / 5.76%;padding:2.6%;
+      box-shadow:inset 0 0 0 1px #33455a12,0 1px 3px #24384c0c,0 12px 24px -9px #26394c33;
+      transform:scale(.82);opacity:.57;filter:blur(1.8px) saturate(.58);
+      transition:transform .48s var(--timing),filter .4s ease,opacity .4s ease
+    }
+    #comics .swiper-slide-active .handset{transform:none;opacity:1;filter:none}
+    #comics .handset::before,#comics .handset::after,#comics .phone-status i{display:none}
+    #comics .phone-glass{border-radius:10cqw;box-shadow:0 0 0 1px #33455a20}
+    #comics .phone-status{height:10cqw;border-radius:0;padding-inline:7%}
+    #comics .phone-chin{height:7cqw;border-radius:0;padding:0}
+    #comics .phone-chin::before{background:#b7bbc0;height:1cqw}
+    @media(prefers-reduced-motion:reduce){#comics .handset{transition:none}}
+  </style>
+  <script defer src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script defer src="reader.js?v=soft-loop"></script>
+  <link rel="stylesheet" href="violet-project.css">
+
+  <script defer src="violet-project.js"></script>
+  <script>
+    const fontTrial=new URLSearchParams(location.search).get('font') || 'a';
+    if(['a','b'].includes(fontTrial)){
+      document.documentElement.dataset.pen=fontTrial;
+      const sheet=document.createElement('link');
+      sheet.rel='stylesheet';sheet.href='pen-trial.css';document.head.append(sheet);
+    }
+  </script>
+  <link rel='stylesheet' href='violet-type.css'>
+<link rel="stylesheet" href="glass.css?v=masthead-1">
+<script defer src="glass.js?v=home-split-2"></script><link rel="stylesheet" href="badge.css"><script defer src="badge.js?v=home-split-2"></script><style>.ip-stage{display:none}
+.js:not(.intro-done) .ip-stage{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:transparent;color:#263040;transition:transform .48s cubic-bezier(.7,0,.2,1),opacity .45s ease-in;overflow:hidden}
+.ip-stage header{position:absolute;top:clamp(12px,4vh,44px);width:90%;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.ip-stage header span,.ip-show p,.ip-stage output{font:600 12px/1.4 Consolas,monospace;letter-spacing:.07em;color:#586779}
+.ip-stage button{line-height:1.4;font-family:inherit;font-size:14px;color:inherit;cursor:pointer;border:0;padding:11px 18px;border-radius:40px;background:#fffd;box-shadow:0 5px 20px #2434550c}
+.ip-stage button:hover,.ip-stage button:focus-visible{background:#e3f4fd}
+.ip-show{--h:min(42vh,360px,73vw);position:relative;text-align:center;width:min(86vw,490px);height:var(--h);margin-bottom:4rem}
+.ip-stage.review .ip-show{margin-bottom:8rem}
+.ip-show canvas{height:100%;aspect-ratio:192/360;width:auto;position:relative;margin:auto;display:block;max-width:none}
+.review canvas{cursor:grab;touch-action:none}
+.review canvas:active{cursor:grabbing}
+.ip-show:before{content:'';position:absolute;bottom:-11%;height:13%;left:24%;width:52%;background:radial-gradient(ellipse,#25375826,transparent 67%)}
+.ip-show p{margin:clamp(22px,6vh,56px) 0 0;letter-spacing:.18em}
+.ip-desk{position:absolute;bottom:max(3vh,env(safe-area-inset-bottom));width:min(96vw,410px);padding:9px 12px;border-radius:25px;background:#ffffffcd;box-shadow:0 10px 38px #2434550d}
+.ip-desk div{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.ip-desk input{accent-color:#546778;flex:1;min-width:0;cursor:pointer}
+.ip-desk output{width:48px;text-align:right}
+.ip-desk button{font-size:13px;background:transparent;box-shadow:none;padding:10px clamp(6px,2vw,12px)}
+#ip-enter{background:#263040;color:white}
+@media(max-height:580px){.review .ip-show{--h:32vh;margin-bottom:6rem}.ip-desk{bottom:4px;padding:3px}.ip-show p{margin-top:14px}.review header span{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.ip-stage{transition:none}}
+
+.ip-show canvas:not(.painted){background:center/contain no-repeat url(ip-intro/poster.webp)}
+
+.ip-stage:not(.review) canvas:not(.painted){background-image:url("data:image/webp;base64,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")}
+.ip-dots{position:absolute;inset:0;pointer-events:none}
+.ip-dots i{position:absolute;left:12%;top:16%;color:#70c4f1;width:13px;height:13px;display:grid;place-items:center}
+.ip-dots i:nth-child(2){left:3%;top:62%;color:#ffc940;width:9px;height:9px}
+.ip-dots i:nth-child(3){left:24%;top:88%;color:#ff8379;width:11px;height:11px}
+.ip-dots i:nth-child(4){left:90%;top:43%;color:#b49cf8;width:12px;height:12px}
+.ip-dots i:nth-child(5){left:78%;top:80%;color:#51cdb6;width:14px;height:14px}
+.ip-dots i:before{content:'';position:absolute;background:currentColor;border-radius:99px;width:100%;height:100%}
+
+.turning canvas{animation:ip-turn calc(.8s * var(--pace)) calc(.25s * var(--pace)) ease-in-out both;transform-origin:center}
+@keyframes ip-turn{
+ 0%{transform:none}18%{transform:translateY(4px) rotate(2deg)}
+ 52%{transform:translate(-3px,-8px) rotate(-3deg)}
+ 84%{transform:translateY(2px) rotate(1deg)}100%{transform:none}
+}
+
+.ip-stage:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,white 26%,#fafbfc 56%,#f4f5f7 80%,#eceef1);transition:opacity calc(.62s * var(--pace,1)) ease-in-out}
+.ip-show:before,.ip-dots,.ip-show p,.ip-stage header{transition:opacity .23s ease-out}
+.ip-landing .ip-stage:before,.ip-landing .ip-show:before,.ip-landing .ip-dots,.ip-landing .ip-show p,.ip-landing .ip-stage header span{opacity:0}
+.ip-landing .badge .hero-avatar{opacity:0}
+.js:not(.intro-done) .badge-stage.idle :is(.badge,.badge-back){animation:none}
+.js.ip-landing .hero h1,.js.intro-done .hero h1{opacity:1;transform:none;animation:none}
+.ip-landing .ip-show canvas{animation:none;transform-origin:center}
+.ip-landing .ip-stage header{opacity:0;pointer-events:none}
+.ip-landing .badge .hero-avatar{opacity:var(--ip-arrived,0)}
+.ip-landing .ip-show canvas{opacity:var(--fade,1)}
+html.js{scrollbar-gutter:stable}
+
+.ip-stage:not(.profile) .ip-dots,.ip-stage:not(.hello) .ip-speech{visibility:hidden}
+.ip-dots i{--x:-26px;--y:-20px;--delay:0ms}
+.ip-dots i:nth-child(2){--x:-15px;--y:10px;--delay:85ms}
+.ip-dots i:nth-child(3){--x:-19px;--y:22px;--delay:45ms}
+.ip-dots i:nth-child(4){--x:24px;--y:-12px;--delay:30ms}
+.ip-dots i:nth-child(5){--x:17px;--y:22px;--delay:95ms}
+.ip-dots i:after{content:'';position:absolute;width:240%;height:240%;background:currentColor;clip-path:polygon(43% 0,57% 0,57% 37%,90% 18%,97% 31%,64% 50%,97% 69%,90% 82%,57% 63%,57% 100%,43% 100%,43% 63%,10% 82%,3% 69%,36% 50%,3% 31%,10% 18%,43% 37%)}
+
+.ip-dots i{transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)))}
+.scatter .ip-dots i{animation:ip-scatter calc(.33s * var(--pace)) ease-out both}
+.profile .ip-dots i:before{animation:ip-dot calc(.15s * var(--pace)) calc(var(--delay) * var(--pace)) both}
+.ip-stage:not(.hello) .ip-dots i:after,.hello .ip-dots i:before{visibility:hidden}
+.hello .ip-dots i:after{animation:ip-bloom calc(.3s * var(--pace)) both}
+@keyframes ip-scatter{65%{transform:translate(calc(.13 * var(--x)),calc(.13 * var(--y)))}100%{transform:none}}
+@keyframes ip-dot{from{transform:scale(.1)}70%{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes ip-bloom{from{transform:scale(.32) rotate(-65deg)}54%{transform:scale(1.23) rotate(2deg)}to{transform:scale(1) rotate(-10deg)}}
+.ip-speech{position:absolute;left:calc(50% + var(--h)*.244);top:1%;width:min(30vw,128px,18vh);aspect-ratio:1.48;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f7f6ff);border-radius:51% 49% 52% 48%;box-shadow:0 9px 26px #42456718,inset 0 2px 2px white;transform-origin:10% 95%;transition:opacity .14s}
+.ip-speech:before{content:'';position:absolute;bottom:1%;left:13%;width:24%;height:24%;background:#faf9ff;transform:skew(-38deg) rotate(-18deg);border-radius:0 0 80% 5%}
+.ip-speech span{position:relative;font:400 min(15vw,9vh,65px)/1 var(--pen,sans-serif);color:#665579;letter-spacing:.02em;-webkit-text-stroke:.7px}
+.hello .ip-speech{animation:ip-say calc(.3s * var(--pace)) cubic-bezier(.22,1.5,.45,1) both}
+@keyframes ip-say{from{transform:scale(.32) rotate(-22deg)}to{transform:scale(1) rotate(-8deg)}}
+.ip-landing .ip-speech{opacity:0}
+@media(max-width:520px){.ip-speech{width:26vw;top:-3%}}
+</style><style>
+.badge-back{background:white}
+.confetti{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.proof .value{font:inherit;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.proof strong .pop{display:inline-block;vertical-align:-.06em;height:1em;max-width:100%;fill:currentColor}
+.proof strong span{color:inherit}
+@media(min-width:901px){
+  .shell{--cover-lift:clamp(0px,calc(20dvh - 110px),min(4dvh,32px))}
+  .hero-copy::before{right:0;clip-path:inset(-80px 0 -80px -80px)}
+  .shell .side{padding-bottom:calc(var(--rail-pad) + var(--cover-lift))}
+  .shell .side::before{background:#fff;box-shadow:none}
+  .shell .side-bottom{padding:1lh 0 0 14px}
+  .shell .speech-bubble .welcome-lines{translate:-1.5cqw 1.8cqw}
+  .shell .speech-bubble .welcome-lines .pen-sample{font-size:10.2cqw;--width:2.1;-webkit-text-stroke:.022em currentColor}
+  .shell .speech-bubble .welcome-lines .pen-sample+*{font-size:12.7cqw;--width:2.7;-webkit-text-stroke:.034em currentColor}
+  .shell .hero{padding-bottom:calc(16px + var(--rail-pad) + var(--cover-lift))}
+  .ip-stage header span{display:none}
+  .ip-stage header{justify-content:flex-end}
+  .js:not(.intro-done) .shell .topbar{z-index:100000;pointer-events:none;background:transparent}
+  .js:not(.intro-done) .shell .topbar a{visibility:hidden}
+}
+</style></head>
 <body>
-  <div class="intro-stage" id="intro-stage" aria-label="个人主页入场动画">
-    <button class="intro-skip" type="button">跳过动画 <span aria-hidden="true">↗</span></button>
-    <div class="intro-scene" aria-hidden="true">
-      <div class="intro-orbit"></div>
-      <div class="intro-figure">
-        <img class="intro-back" src="assets/avatar-back.png" alt="" decoding="sync" fetchpriority="high">
-        <img class="intro-front" src="assets/avatar-front.webp" alt="">
-      </div>
-      <img class="intro-wave" src="assets/avatar-wave.webp" alt="">
-      <span class="intro-hi">Hi!</span>
-      <div class="intro-floor"></div>
-    </div>
-    <p class="intro-caption">HELLO, I'M JIA BEI</p>
+  <div id="intro-stage" class="ip-stage" role="dialog" aria-modal="true" aria-label="陈嘉贝的个人主页入场动画">
+  <header><span>PORTFOLIO / 2026</span><button type="button" id="ip-skip">跳过动画　↗</button></header>
+  <div class="ip-show">
+    <div class="ip-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <canvas width="192" height="360" aria-label="蓝白水手服的嘉贝公仔"></canvas>
+    <div class="ip-speech"><span>Hi!</span></div>
+    <p>JIA BEI CHEN</p>
   </div>
+  <div class="ip-desk" hidden>
+    <div><button id="ip-play">暂停</button><input type="range" min="0" max="360" step="5" value="0" aria-label="公仔旋转角度"><output>0°</output></div>
+    <div><button data-angle="0">正面</button><button data-angle="90">右侧</button><button data-angle="180">背面</button><button data-angle="270">左侧</button><button id="ip-enter">体验入场 ↗</button></div>
+  </div>
+</div>
+<script>(async boot=>{
+const stage=document.getElementById('intro-stage');
+if(!boot){stage.remove();return}
+const {auto,reduce,atlas,close}=boot,$=s=>stage.querySelector(s);
+let raf,end,angle=0,frame=-1;
+const canvas=$('canvas'),panel=$('.ip-desk'),play=$('#ip-play'),slider=$('input'),out=$('output');
+function stop(){cancelAnimationFrame(raf);raf=0;play.textContent='播放'}
+function exit(){stop();clearTimeout(end);close()}
+$('#ip-skip').onclick=exit;
+stage.onkeydown=e=>{if(e.key==='Escape')exit()};
+document.addEventListener('DOMContentLoaded',()=>{
+ if(stage.isConnected)document.querySelector('.shell')?.setAttribute('inert','');
+},{once:true});
+
+function fallback(){
+ if(!stage.isConnected)return;
+
+ if(!auto){clearTimeout(boot.guard);$('.ip-show p').textContent='旋转资源未加载 · 点击重试';$('.ip-show p').onclick=()=>location.reload()}
+ else exit()
+}
+const ctx=canvas.getContext('2d');
+if(!ctx||!atlas||!await boot.ready){fallback();return}
+if(!stage.isConnected)return;
+if(auto && performance.now()>=boot.deadline){exit();return}
+function draw(deg){
+ angle=Math.round(deg/5)*5;
+ const i=auto?angle/5-36:angle/5%72;
+ if(!panel.hidden){slider.value=angle;out.value=angle+'°'}
+ if(i===frame)return;
+ canvas.classList.add('painted');frame=i;ctx.clearRect(0,0,192,360);ctx.drawImage(atlas,i%8*192,Math.floor(i/8)*360,192,360,0,0,192,360);
+}
+
+function spin(){
+ stop();play.textContent="暂停";
+ const start=performance.now(),from=angle===360?0:angle;
+ function tick(now){
+  if(!stage.isConnected)return;
+  draw(Math.min(360,from+360*Math.max(0,now-start)/3300));
+  if(angle<360)raf=requestAnimationFrame(tick);else stop()
+ }
+ tick(start)
+}
+function enter(){
+ if(reduce){exit();return}
+ angle=180;
+ stop();stage.classList.remove("review");panel.hidden=true;
+ const pace=1;
+ stage.style.setProperty("--pace",pace);
+ stage.classList.add("turning");
+ const start=performance.now();
+ function tick(now){
+  if(!stage.isConnected)return;
+  const elapsed=(now-start)/pace;
+  // Settle on the back, accelerate through profile and brake before landing.
+  const t=Math.max(0,Math.min(1,(elapsed-370)/640));
+  // Avoid jumping straight to the front after a long rendering frame.
+  draw(Math.min(angle+15,180+180*t*t*(3-2*t)));
+  // Follow the quantized frame just drawn, even if a slow device skips an angle.
+  if(angle>=270&&!stage.classList.contains("profile"))stage.classList.add("profile");
+  if(angle>=330&&!stage.classList.contains("scatter"))stage.classList.add("scatter");
+  if(angle===360&&!stage.classList.contains("hello"))stage.classList.add("hello");
+  if(angle<360||elapsed<1050){raf=requestAnimationFrame(tick);return}
+
+
+  // Keep the 700 ms flight on the same clock as the turn.
+  if(elapsed<2000){raf=requestAnimationFrame(tick);return}
+  land(start+2000);
+ }
+ function land(now){
+  const target=document.querySelector(".badge-front .hero-avatar");
+  if(!target){exit();return}
+  const root=document.documentElement;
+  root.classList.add("ip-landing");
+  const card=target.closest(".badge");
+  const rotation=el=>{
+   const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);
+   return Math.atan2(m.b,m.a)
+  };
+  const theta=rotation(card)+rotation(target);
+  function fly(ts){
+   if(!stage.isConnected)return;
+   const t=Math.max(0,Math.min(1,(ts-now)/(700*pace)));
+   const p=t*t*(3-2*t),arc=4*p*(1-p);
+   const box=target.getBoundingClientRect(),source=$(".ip-show").getBoundingClientRect();
+   const size=target.offsetHeight||target.offsetWidth;
+   // The untrimmed original has a little more transparent space on the right.
+   const dx=box.left+box.width/2-.035*size*Math.cos(theta)-source.left-source.width/2;
+   const dy=box.top+box.height/2-.035*size*Math.sin(theta)-source.top-source.height/2;
+   const scale=1+(size*.996/source.height-1)*p;
+   const lift=Math.min(68,source.height*.18)*arc;
+   canvas.style.transform="translate("+dx*p+"px,"+(dy*p-lift)+"px) rotate("+(theta*p+.055*arc)+"rad) scale("+scale+")";
+   const handoff=t>=.98?1:0;
+   stage.style.setProperty("--fade",1-handoff);
+   root.style.setProperty("--ip-arrived",handoff);
+   if(t<1){raf=requestAnimationFrame(fly);return}
+   exit()
+  }
+  fly(performance.now())
+ }
+ tick(start);
+ clearTimeout(boot.guard);
+ end=setTimeout(exit,3000)
+}
+if(auto){enter();return}
+clearTimeout(boot.guard);
+stage.classList.add('review');panel.hidden=false;
+$('#ip-skip').textContent='进入首页　↗';
+$('#ip-enter').onclick=enter;
+play.onclick=()=>raf?stop():spin();
+slider.oninput=()=>{stop();draw(+slider.value)};
+stage.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{stop();draw(+b.dataset.angle)});
+let origin;
+canvas.onpointerdown=e=>{stop();canvas.setPointerCapture(e.pointerId);origin=angle-e.clientX*1.5};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))draw(((origin+e.clientX*1.5)%360+360)%360)};
+draw(0);if(!reduce)spin();
+})(window.ipBoot);
+</script>
   <a class="skip" href="#main">跳转到主要内容</a>
   <div class="shell">
     <aside class="side" aria-label="个人信息与导航">
       <a class="brand" href="#top" aria-label="返回顶部"><span class="brand-mark avatar-mark"><img src="assets/avatar-head.webp" alt=""></span><span>陈嘉贝<span class="brand-en">Jia Bei Chen</span></span></a>
-      <div class="side-copy speech-bubble"><img src="assets/speech-bubble-handwriting.png" alt="欢迎食用我的个人说明书"></div>
+      <div class="side-copy speech-bubble"><img loading="lazy" fetchpriority="low" src="assets/speech-bubble-handwriting-lossless.webp" alt="欢迎食用我的个人说明书"></div>
       <nav class="nav" aria-label="页面导航">
-        <a href="#experience">实习经历 <span>01</span></a>
-        <a href="#projects">项目经历 <span>02</span></a>
-        <a href="#campus">校园工作 <span>03</span></a>
-        <a href="#abilities">个人能力 <span>04</span></a>
-        <a href="#contact">联系我 <span>05</span></a>
+        <a href="#experience">实习经历 <span></span></a>
+        <a href="#projects">项目经历 <span></span></a>
+        <a href="#campus">校园工作 <span></span></a>
+        <a href="#abilities">个人能力 <span></span></a>
+        <a href="#contact">联系我 <span></span></a>
       </nav>
-      <div class="side-bottom"><span class="status-dot"></span> 2028 届 · 重庆大学<br><small>AI 产品 / C 端产品方向</small></div>
+      <div class="side-bottom">2028届·重庆大学</div>
     </aside>
 
     <main id="main">
-      <header id="top" class="topbar"><span>PORTFOLIO / 2026</span><a href="#experience">查看经历 <span aria-hidden="true">↗</span></a></header>
+      <header id="top" class="topbar"><span>PORTFOLIO / 2026</span><a href="#directory">查看经历 <span aria-hidden="true">↗</span></a></header>
       <section class="hero section">
         <div class="hero-layout">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="line"></span> PRODUCT MANAGER · AI & CONSUMER</div>
-            <h1 class="hero-handwriting"><span class="handwriting-line handwriting-greeting"><img src="assets/handwritten-greeting.webp" alt="你好，我是"></span><span class="handwriting-line handwriting-name"><img src="assets/handwritten-name.webp" alt="陈嘉贝"></span></h1>
-            <p class="hero-lead">无论是“建筑”还是“产品”，都要为“人”做好的设计</p>
-            <p class="hero-desc">在爱奇艺担任 C 端产品经理实习生，推进播放体验与 AI 提效；在怪兽沙盒设计商品导购与创作者生态，设计并产出模块化成品；在校园担任学生组织负责人，策划学术与美育活动。</p>
-            <div class="hero-meta"><span>重庆大学 · 建筑学硕士在读</span><span>2025级 · ENFP</span></div>
-          </div>
-          <div class="hero-art" aria-label="陈嘉贝生活照片与卡通形象">
-            <div class="portrait-frame"><img src="assets/portrait-web.jpg" alt="陈嘉贝个人照片" fetchpriority="high"></div>
-            <img class="hero-avatar" src="assets/avatar.webp" alt="" aria-hidden="true">
-            <span class="art-label">HELLO, IT'S ME <span aria-hidden="true">✳</span></span>
-          </div>
-        </div>
-      </section>
 
+            <h1 class="hero-handwriting"><span class="handwriting-line handwriting-greeting"><img loading="lazy" fetchpriority="low" src="assets/handwritten-greeting.webp" alt="你好，我是"></span><span class="handwriting-line handwriting-name"><img loading="lazy" fetchpriority="low" src="assets/handwritten-name.webp" alt="陈嘉贝"></span></h1>
+            <p class="hero-lead">无论是“建筑”还是“产品”，都要为“人”做好的设计</p>
+            <p class="hero-desc">具备多段C端产品经理实习经历，荣获字节跳动B端项目奖项。交叉 设计专业×产品经验×AI能力，对用户的选择与需求始终保持好奇</p>
+            <div class="hero-meta"><div><span>重庆大学硕士在读</span><span>建筑学</span><span>2028 届毕业生</span></div><div><span>重庆大学研究生会部长</span><span>设计表达</span><span>个人创业</span><span>AI提效</span></div></div>
+          </div>
+          <div class="hero-art badge-stage">
+            <svg class="lanyard" aria-hidden="true" width="100%" height="100%">
+              <path class="strap-back"/><path class="strap-front"/>
+            </svg>
+            <div class="badge" role="group" aria-label="陈嘉贝的双层工牌，可分别拖动前后卡，按方向键轻晃" tabindex="0">
+              <div class="badge-back" aria-hidden="true">
+                <div class="badge-slot"></div>
+                
+
+              </div>
+              <div class="badge-front">
+                <div class="badge-slot"></div>
+                <div class="portrait-frame"><img src="assets/portrait-web.jpg" alt="陈嘉贝个人照片" draggable="false" fetchpriority="high"></div>
+                <div class="badge-id"><strong>陈嘉贝</strong><span>JIA BEI CHEN</span></div>
+                
+                <img class="hero-avatar" src="assets/avatar.webp" draggable="false" alt="">
+              </div>
+              <span class="clasp" aria-hidden="true"></span>
+            </div>
+          </div>
       <section class="proof" aria-label="个人经历概览">
         <div><strong>40000+</strong><small>独立文创品牌累计营收</small></div>
         <div><strong>6<span>年</span></strong><small>学生组织工作经历</small></div>
         <div><strong>15+<span>项</span></strong><small>国家与省级奖项</small></div>
       </section>
-
-      <section id="experience" class="section internships"><img class="section-avatar experience-avatar" src="assets/avatar-point.webp" alt="" aria-hidden="true"><div class="section-heading"><span>01 / INTERNSHIPS</span><h2>实习经历</h2></div>
-        <article class="employer"><div class="employer-head"><div><span>2026.07 — 2026.10</span><h3>爱奇艺 <small>基线体验和互动部</small></h3><p>C 端产品经理实习生 · 互动内容、消费体验与数据分析</p></div><b>01</b></div>
-          <div class="disclosures">
-            <details><summary><span class="disclosure-index">01</span><span><strong>IVP 互动视频平台</strong><small>创作者平台 · 儿童互动视频上线</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>完成 46 页互动视频行业调研，梳理低门槛创作、边看边玩与多元内容供给趋势，提出爱奇艺号、IVP 与纳逗 Pro 的协同布局建议；平台一期落地素材同步、可视化剧情树、节点跳转、互动选项和画幅校验，打通预览提交链路。推动《小熊猫大神探之王牌对决》上线 34 个互动片段。观看报告发现约一半用户在首互动节点前流失，为后续调整开场节奏与节点位置提供依据。</p><div class="artifact-grid two"><figure><a href="assets/ivp-storyline.png" target="_blank"><img src="assets/ivp-storyline-preview.jpg" alt="IVP 地图与互动故事线编辑界面" loading="eager" fetchpriority="low"></a><figcaption>地图与互动故事线编辑</figcaption></figure><figure><a href="assets/ivp-tree.png" target="_blank"><img src="assets/ivp-tree-preview.jpg" alt="小熊猫互动视频剧情树编辑界面" loading="eager" fetchpriority="low"></a><figcaption>可视化剧情树与分支配置</figcaption></figure></div></div></details>
-            <details><summary><span class="disclosure-index">02</span><span><strong>播放体验优化</strong><small>倍速浮层 · 精准 Seek · 金橙评分</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>重排横全屏 7 档倍速浮层，增加长按倍速独立入口及 4.0X 档位；设计上滑触发的秒级精准 Seek，以连续缩略图辅助定位；制定金橙评分接入与跨平台展示规则。完成 PRD、评审、开发对接与功能验收，倍速改版随版本上线。</p><div class="artifact-grid two ue-gallery play-gallery"><figure><a href="assets/ue-speed-redacted.jpg" target="_blank"><img src="assets/ue-speed-redacted-preview.jpg" alt="已脱敏的倍速浮层交互方案" loading="eager" fetchpriority="low"></a><figcaption>倍速浮层与长按设置</figcaption></figure><figure><a href="assets/ue-rating-redacted.jpg" target="_blank"><img src="assets/ue-rating-redacted-preview.jpg" alt="已脱敏的金橙评分页面方案" loading="eager" fetchpriority="low"></a><figcaption>金橙评分接入</figcaption></figure></div></div></details>
-            <details><summary><span class="disclosure-index">03</span><span><strong>Pad 收藏加追页改版</strong><small>筛选入口 · 卡片信息 · 跨端一致性</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>统一 Pad 端预约、加追、收藏、点赞页面的内容卡片、角标和操作规则，增加顶部筛选项与播单入口；补齐小应用内容收藏后的列表呈现和反馈。</p><div class="artifact-grid two ue-gallery"><figure><a href="assets/ue-pad-collection.png" target="_blank"><img src="assets/ue-pad-collection-preview.jpg" alt="Pad 收藏页适配与操作流程方案" loading="eager" fetchpriority="low"></a><figcaption>Pad 收藏适配与操作流程</figcaption></figure><figure><a href="assets/ue-collection-optimization.png" target="_blank"><img src="assets/ue-collection-optimization-preview.jpg" alt="收藏列表筛选与播单方案" loading="eager" fetchpriority="low"></a><figcaption>收藏筛选与播单入口</figcaption></figure><figure><a href="assets/ue-miniapp-collection.png" target="_blank"><img src="assets/ue-miniapp-collection-preview.jpg" alt="小应用收藏入口与列表方案" loading="eager" fetchpriority="low"></a><figcaption>小应用收藏方案</figcaption></figure></div></div></details>
-            <details><summary><span class="disclosure-index">04</span><span><strong>账号自助换绑</strong><small>停用手机号场景 · 身份校验</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>梳理原手机号停用或无法接收验证码的用户反馈，设计实名认证与问卷分支校验、风险判断、换绑频次限制及账号安全页的信息展示规则，补齐自助处理路径。</p><div class="artifact-grid one ue-gallery"><figure><a href="assets/ue-binding-redacted-1.png" target="_blank"><img src="assets/ue-binding-redacted-1.png" alt="已脱敏的账号安全与第三方绑定方案" loading="eager" fetchpriority="low"></a><figcaption>账号安全页与绑定关系</figcaption></figure><figure><a href="assets/binding-flow.webp" target="_blank"><img src="assets/binding-flow.webp" alt="账号自助换绑流程梳理" loading="eager" fetchpriority="low"></a><figcaption>自助换绑流程与问题定位</figcaption></figure></div></div></details>
-            <details><summary><span class="disclosure-index">05</span><span><strong>用户反馈分析与 AI 流程</strong><small>反馈报告 · 高频问题 · 例会提效</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>按问题类型和端别整理用户反馈，输出 Pad 端反馈报告；另搭建双周例会 AI 工作流，自动完成反馈清洗、环比计算和高频诉求提炼。工作流运行 5 期，单期例会材料准备由约 1.5 个工作日缩短至约 20 分钟。</p><div class="artifact-grid two"><figure><a href="assets/pad-feedback-02.png" target="_blank"><img src="assets/pad-feedback-02.png" alt="8 月 Pad 端用户反馈概览" loading="eager" fetchpriority="low"></a><figcaption>反馈分类概览</figcaption></figure><figure><a href="assets/pad-feedback-07.png" target="_blank"><img src="assets/pad-feedback-07.png" alt="Pad 播放功能与音画体验反馈分析" loading="eager" fetchpriority="low"></a><figcaption>播放与音画问题拆解</figcaption></figure><figure><a href="assets/pad-feedback-10.png" target="_blank"><img src="assets/pad-feedback-10-preview.jpg" alt="Pad 账号与并发问题反馈分析" loading="eager" fetchpriority="low"></a><figcaption>账号与并发问题拆解</figcaption></figure><figure><a href="assets/pad-feedback-20.png" target="_blank"><img src="assets/pad-feedback-20.png" alt="小红书 Pad 产品体验反馈细分" loading="eager" fetchpriority="low"></a><figcaption>外部渠道产品体验反馈</figcaption></figure></div></div></details>
-            <details><summary><span class="disclosure-index">06</span><span><strong>分享行为数据分析</strong><small>Pingback · SQL · BI 看板</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>梳理半屏、横全屏、竖全屏及空间页 4 类分享场景埋点，用 3 组 SQL 定时计算搭建 BI 看板；按内容、频道、渠道、用户画像和页面入口分析分享路径，输出入口前置及关键剧情一键分享方案。</p></div></details>
-          </div>
-        </article>
-        <article class="employer"><div class="employer-head"><div><span>2026.03 — 2026.05</span><h3>怪兽沙盒 <small>用户体验部</small></h3><p>产品经理实习生 · 模型产品、商品导购与创作者生态</p></div><b>02</b></div><div class="disclosures"><details><summary><span class="disclosure-index">01</span><span><strong>商品分类页改版</strong><small>分类层级 · 新品筛选 · 快速加购</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>重构一级 Tab 与二级分类入口，增加“每月上新”“瑕疵处理”筛选，统一商品卡片信息、售罄态和包邮标签，并设计快速加购流程。</p><div class="artifact-grid two phone-gallery"><figure><a href="assets/monster-category.jpg" target="_blank"><img src="assets/monster-category-preview.jpg" alt="小程序商品分类页每月上新入口" loading="eager" fetchpriority="low"></a><figcaption>商品分类 · 每月上新</figcaption></figure><figure><a href="assets/monster-products.jpg" target="_blank"><img src="assets/monster-products-preview.jpg" alt="小程序商品列表与快速加购入口" loading="eager" fetchpriority="low"></a><figcaption>商品列表 · 快速加购</figcaption></figure></div></div></details><details><summary><span class="disclosure-index">02</span><span><strong>接入创作者生态</strong><small>独立页面 · 签约后发布商品</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>规划“怪兽生态”独立页面与创作者二级页，设计签约后自行发布商品信息的路径；首批签约 9 位合作创作者，扩展平台商品来源。</p><div class="artifact-grid two phone-gallery"><figure><a href="assets/monster-creators.jpg" target="_blank"><img src="assets/monster-creators-preview.jpg" alt="小程序创作者分类入口" loading="eager" fetchpriority="low"></a><figcaption>怪兽生态 · 创作者分类</figcaption></figure><figure><a href="assets/monster-creator-products.jpg" target="_blank"><img src="assets/monster-creator-products-preview.jpg" alt="小程序创作者商品列表" loading="eager" fetchpriority="low"></a><figcaption>创作者商品专区</figcaption></figure></div></div></details><details><summary><span class="disclosure-index">03</span><span><strong>模块化场景模型设计生产</strong><small>场景组合 · 产品原型 · 生产 SOP</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看详情</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="disclosure-body"><p>围绕“同底座多场景”玩法调研用户与竞品，提出便利店、公园、车库等街道场景原型；推进模块化底座与组件的设计、打样验证及标准化生产 SOP，支持自由拼接与批量供给。产品从单一场景扩展至 24 种组合，生产周期由约 4 个月缩短至约 2 个月。</p><div class="artifact-grid two model-gallery"><figure><a href="assets/monster-model-street.webp" target="_blank"><img src="assets/monster-model-street.webp" alt="模块化街道场景模型实物" loading="eager" fetchpriority="low"></a><figcaption>街道场景组合</figcaption></figure><figure><a href="assets/monster-model-front.webp" target="_blank"><img src="assets/monster-model-front.webp" alt="模块化场景模型正面" loading="eager" fetchpriority="low"></a><figcaption>模型正面</figcaption></figure><figure><a href="assets/monster-model-back.webp" target="_blank"><img src="assets/monster-model-back.webp" alt="模块化场景模型背面" loading="eager" fetchpriority="low"></a><figcaption>模型背面</figcaption></figure></div></div></details></div></article>
-      </section>
-
-      <section id="projects" class="section personal-projects"><img class="section-avatar projects-avatar" src="assets/avatar-wave.webp" alt="" aria-hidden="true">
-        <div class="section-heading"><span>02 / PERSONAL PROJECTS</span><h2>项目经历</h2><p>品牌、内容与社区产品实践。</p></div>
-        <div class="project-list">
-          <details class="project-card"><summary><span class="project-no">01</span><span class="project-summary"><span class="project-role">2023.10 — 至今 · 品牌负责人</span><strong>独立文创品牌｜盐酥鸭嘎嘣脆</strong><small>品牌定位 · 选品 · 线下展销</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看项目</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="project-body"><p>围绕年轻消费者需求确定选品和视觉方向，持续迭代徽章、挂件和纸品；策划满赠与线下展销，累计开展 5 场展销，沉淀 200+ 顾客，营收 4 万+ 元。</p><div class="artifact-grid three brand-gallery"><figure><a href="assets/brand-heart-products.png" target="_blank"><img src="assets/brand-heart-products-preview.jpg" alt="文创品牌爱心挂件实物" loading="eager" fetchpriority="low"></a><figcaption>挂件实物</figcaption></figure><figure><a href="assets/brand-sales-poster.png" target="_blank"><img src="assets/brand-sales-poster-preview.jpg" alt="文创品牌展销海报" loading="eager" fetchpriority="low"></a><figcaption>展销物料</figcaption></figure><figure><a href="assets/brand-badges.png" target="_blank"><img src="assets/brand-badges-preview.jpg" alt="文创品牌徽章实物" loading="eager" fetchpriority="low"></a><figcaption>徽章实物</figcaption></figure><figure><a href="assets/brand-sets.png" target="_blank"><img src="assets/brand-sets-preview.jpg" alt="文创品牌徽章挂件套组" loading="eager" fetchpriority="low"></a><figcaption>产品套组</figcaption></figure><figure><a href="assets/brand-standee.webp" target="_blank"><img src="assets/brand-standee.webp" alt="文创品牌立牌设计" loading="eager" fetchpriority="low"></a><figcaption>立牌设计</figcaption></figure><figure><a href="assets/brand-gift.png" target="_blank"><img src="assets/brand-gift-preview.jpg" alt="文创品牌礼品搭配" loading="eager" fetchpriority="low"></a><figcaption>礼品搭配</figcaption></figure></div></div></details>
-          <details class="project-card"><summary><span class="project-no">02</span><span class="project-summary"><span class="project-role">2022.08 — 至今 · 账号运营</span><strong>小红书内容账号｜盐水焗鸭</strong><small>绘画创作 · 内容运营</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看项目</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="project-body"><p>持续发布绘画与视觉内容，粉丝 2000+、获赞 2.4 万+，内容合作营收 5000+ 元。</p><div class="artifact-grid two account-gallery"><figure><a href="assets/xhs-works-1.png" target="_blank"><img src="assets/xhs-works-1-preview.jpg" alt="小红书账号插画作品截图" loading="eager" fetchpriority="low"></a><figcaption>插画内容</figcaption></figure><figure><a href="assets/xhs-works-2.png" target="_blank"><img src="assets/xhs-works-2-preview.jpg" alt="小红书账号文创内容截图" loading="eager" fetchpriority="low"></a><figcaption>文创内容</figcaption></figure></div><a class="xhs-cta" href="https://www.xiaohongshu.com/user/profile/5cf2610e000000001101e98e" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">👉</span> 查看小红书主页 <span aria-hidden="true">↗</span></a></div></details>
-          <details class="project-card"><summary><span class="project-no">03</span><span class="project-summary"><span class="project-role">2026.05 — 2026.06 · 产品负责人</span><strong>C 端社区产品｜邻里拼</strong><small>社区需求 · 产品架构 · 核心流程</small></span><span class="open-cue" aria-hidden="true"><span class="cue-open">查看项目</span><span class="cue-close">收起内容</span><b>↗</b></span></summary><div class="project-body"><p>设计“附近发现—需求发布—履约沟通”产品路径，围绕社区拼团、闲置流转和邻里互助绘制核心流程与原型。</p><div class="artifact-grid two phone-gallery neighbor-gallery"><figure><a href="assets/neighbor-home.jpg" target="_blank"><img src="assets/neighbor-home.jpg" alt="邻里拼首页及附近好物入口" loading="eager" fetchpriority="low"></a><figcaption>附近发现与拼团入口</figcaption></figure><figure><a href="assets/neighbor-post.jpg" target="_blank"><img src="assets/neighbor-post.jpg" alt="邻里拼发起拼团页面" loading="eager" fetchpriority="low"></a><figcaption>发起拼团流程</figcaption></figure><figure><a href="assets/neighbor-orders.jpg" target="_blank"><img src="assets/neighbor-orders.jpg" alt="邻里拼订单列表" loading="eager" fetchpriority="low"></a><figcaption>订单分类与状态</figcaption></figure><figure><a href="assets/neighbor-progress.jpg" target="_blank"><img src="assets/neighbor-progress.jpg" alt="邻里拼订单履约进度" loading="eager" fetchpriority="low"></a><figcaption>履约进度与自提</figcaption></figure></div></div></details>
         </div>
       </section>
 
-      <section id="campus" class="section campus-section"><img class="section-avatar campus-avatar" src="assets/avatar-cheer.webp" alt="" aria-hidden="true"><div class="section-heading"><span>03 / CAMPUS LEADERSHIP</span><h2>校园工作</h2><p>在校院两级学生组织中负责活动策划、资源协调、宣传制作与现场执行。</p></div><div class="campus-list"><article><div class="campus-side"><span>2025.10 — 至今</span><b>学院 · 学术活动</b></div><div><h3>重庆大学建筑城规学院研团会 · 学术部部长</h3><p>牵头研究生学术活动月、就业分享会、AI 视频创作技能培训等 10 余场活动，累计参与 1000+ 人次；联合土木工程学院、环境与生态学院承办研究生学术年会建筑学分会场，负责方案策划、嘉宾邀约与现场统筹。</p></div></article><article><div class="campus-side"><span>2025.10 — 至今</span><b>校级 · 美育宣传</b></div><div><h3>重庆大学研究生会 · 文化艺术部副部长</h3><p>参与校级美育活动月、花楹文化节、非遗体育文化体验日及扎染交流活动的现场执行，负责海报、易拉宝、拍摄和视频脚本等宣传物料。</p></div></article></div></section>
 
-      <section id="abilities" class="section abilities-section"><img class="section-avatar abilities-avatar" src="assets/avatar-thinking.webp" alt="" aria-hidden="true"><div class="section-heading"><span>04 / CAPABILITIES</span><h2>个人能力</h2><p>重庆大学建筑学硕士在读。将设计背景中的场景分析与信息组织方法用于产品工作。</p></div><div class="ability-grid"><div><span class="ability-icon" aria-hidden="true">🔎</span><strong>需求分析</strong><small>用户访谈 · 竞品调研</small></div><div><span class="ability-icon" aria-hidden="true">📝</span><strong>产品方案</strong><small>PRD · 原型 · 评审</small></div><div><span class="ability-icon" aria-hidden="true">🧩</span><strong>项目推进</strong><small>开发对接 · 验收</small></div><div><span class="ability-icon" aria-hidden="true">📊</span><strong>数据分析</strong><small>SQL · Power BI</small></div><div><span class="ability-icon" aria-hidden="true">🎯</span><strong>埋点与实验</strong><small>Pingback · A/B 实验</small></div><div><span class="ability-icon" aria-hidden="true">✨</span><strong>AI 工作流</strong><small>Agent · Prompt · SOP</small></div></div></section>
 
-      <section id="contact" class="section contact-section"><img class="section-avatar contact-avatar" src="assets/avatar-hello.webp" alt="" aria-hidden="true"><div class="section-heading"><span>05 / CONTACT & CREATION</span><h2>联系与创作</h2><p>欢迎交流产品工作，也可以看看我持续更新的视觉与内容创作。</p></div><div class="contact-grid"><a href="mailto:15910106326@163.com"><span>电子邮箱</span><strong>15910106326@163.com</strong><i aria-hidden="true">↗</i></a><a href="https://www.xiaohongshu.com/user/profile/5cf2610e000000001101e98e" target="_blank" rel="noopener noreferrer"><span>小红书 · 盐水焗鸭</span><strong>查看个人主页</strong><i aria-hidden="true">↗</i></a></div></section>
-      <footer><div><strong>陈嘉贝</strong><span>期待用清晰的产品方案，让好想法更快落地。</span></div><a href="#top">返回顶部 ↑</a><small>© 2026 · 个人作品展示</small></footer>
+      <nav id="directory" aria-label="实习与项目目录"><div class="dir-title"><b>实习与项目</b><span>INDEX / 01 — 06</span></div><a href="#iqiyi" style="--tab:#a8d95b"><span>01</span><img src="assets/ivp-storyline-preview.jpg" loading="lazy" alt=""><b>爱奇艺</b></a><a href="#monster" style="--tab:#ff985b"><span>02</span><img src="assets/monster-category-preview.jpg" loading="lazy" alt=""><b>怪兽沙盒</b></a><a href="#charity" style="--tab:#56cfb9"><span>03</span><img src="assets/charity/screen1.webp" loading="lazy" alt=""><b>AI 向善营</b></a><a href="#brand-work" style="--tab:#f5a4c5"><span>04</span><img src="assets/brand-heart-products-preview.jpg" loading="lazy" alt=""><b>独立文创品牌</b></a><a href="#xiaohongshu" style="--tab:#b49cf8"><span>05</span><img src="assets/xhs-works-1-preview.jpg" loading="lazy" alt=""><b>小红书运营</b></a><a href="#lectures" style="--tab:#71c6f1"><span>06</span><img src="assets/lecture-entry.png" loading="lazy" alt=""><b>学术讲座查询</b></a></nav>
+<section id="experience" class="section internships"><img loading="lazy" decoding="async" class="section-avatar experience-avatar" src="assets/avatar-point.webp" alt="" aria-hidden="true"><div class="section-heading"><span>INTERNSHIPS</span><h2>实习经历</h2></div>
+        <article class="employer sheet" id="iqiyi" style="--tab:#a8d95b"><div class="page-tools"><b><i>01</i> 爱奇艺</b><a href="#directory">返回目录 ↑</a></div><div class="employer-head"><div><span>2026.07 — 2026.10</span><h3>爱奇艺 <small>基线体验和互动部</small></h3><p>C 端产品经理实习生 · 互动内容、消费体验与数据分析</p></div></div>
+          <div class="disclosures">
+            <article class="chapter"><header class="read-title"><span class="disclosure-index">A</span><span><strong>IVP 互动视频平台</strong><small>创作者平台 · 儿童互动视频上线</small></span></header><div class="disclosure-body"><p>完成 46 页互动视频行业调研，梳理低门槛创作、边看边玩与多元内容供给趋势，提出爱奇艺号、IVP 与纳逗 Pro 的协同布局建议；平台一期落地素材同步、可视化剧情树、节点跳转、互动选项和画幅校验，打通预览提交链路。推动《小熊猫大神探之王牌对决》上线 34 个互动片段。观看报告发现约一半用户在首互动节点前流失，为后续调整开场节奏与节点位置提供依据。</p><div class="artifact-grid two"><figure><a href="assets/ivp-storyline.png" target="_blank"><img src="assets/ivp-storyline-preview.jpg" alt="IVP 地图与互动故事线编辑界面" loading="eager" fetchpriority="low"></a><figcaption>地图与互动故事线编辑</figcaption></figure><figure><a href="assets/ivp-tree.png" target="_blank"><img src="assets/ivp-tree-preview.jpg" alt="小熊猫互动视频剧情树编辑界面" loading="eager" fetchpriority="low"></a><figcaption>可视化剧情树与分支配置</figcaption></figure></div></div></article>
+            <article class="chapter"><header class="read-title"><span class="disclosure-index">B</span><span><strong>播放体验优化</strong><small>倍速浮层 · 精准 Seek · 金橙评分</small></span></header><div class="disclosure-body"><p>重排横全屏 7 档倍速浮层，增加长按倍速独立入口及 4.0X 档位；设计上滑触发的秒级精准 Seek，以连续缩略图辅助定位；制定金橙评分接入与跨平台展示规则。完成 PRD、评审、开发对接与功能验收，倍速改版随版本上线。</p><div class="artifact-grid two ue-gallery play-gallery"><figure><a href="assets/ue-speed-redacted.jpg" target="_blank"><img src="assets/ue-speed-redacted-preview.jpg" alt="已脱敏的倍速浮层交互方案" loading="eager" fetchpriority="low"></a><figcaption>倍速浮层与长按设置</figcaption></figure><figure><a href="assets/ue-rating-redacted.jpg" target="_blank"><img src="assets/ue-rating-redacted-preview.jpg" alt="已脱敏的金橙评分页面方案" loading="eager" fetchpriority="low"></a><figcaption>金橙评分接入</figcaption></figure></div></div></article>
+            <article class="chapter"><header class="read-title"><span class="disclosure-index">C</span><span><strong>Pad 收藏加追页改版</strong><small>筛选入口 · 卡片信息 · 跨端一致性</small></span></header><div class="disclosure-body"><p>统一 Pad 端预约、加追、收藏、点赞页面的内容卡片、角标和操作规则，增加顶部筛选项与播单入口；补齐小应用内容收藏后的列表呈现和反馈。</p><div class="artifact-grid two ue-gallery"><figure><a href="assets/ue-pad-collection.png" target="_blank"><img src="assets/ue-pad-collection-preview.jpg" alt="Pad 收藏页适配与操作流程方案" loading="eager" fetchpriority="low"></a><figcaption>Pad 收藏适配与操作流程</figcaption></figure><figure><a href="assets/ue-collection-optimization.png" target="_blank"><img src="assets/ue-collection-optimization-preview.jpg" alt="收藏列表筛选与播单方案" loading="eager" fetchpriority="low"></a><figcaption>收藏筛选与播单入口</figcaption></figure><figure><a href="assets/ue-miniapp-collection.png" target="_blank"><img src="assets/ue-miniapp-collection-preview.jpg" alt="小应用收藏入口与列表方案" loading="eager" fetchpriority="low"></a><figcaption>小应用收藏方案</figcaption></figure></div></div></article>
+            <article class="chapter"><header class="read-title"><span class="disclosure-index">D</span><span><strong>账号自助换绑</strong><small>停用手机号场景 · 身份校验</small></span></header><div class="disclosure-body"><p>梳理原手机号停用或无法接收验证码的用户反馈，设计实名认证与问卷分支校验、风险判断、换绑频次限制及账号安全页的信息展示规则，补齐自助处理路径。</p><div class="artifact-grid one ue-gallery"><figure><a href="assets/ue-binding-redacted-1.png" target="_blank"><img src="assets/ue-binding-redacted-1.png" alt="已脱敏的账号安全与第三方绑定方案" loading="eager" fetchpriority="low"></a><figcaption>账号安全页与绑定关系</figcaption></figure><figure><a href="assets/binding-flow.webp" target="_blank"><img src="assets/binding-flow.webp" alt="账号自助换绑流程梳理" loading="eager" fetchpriority="low"></a><figcaption>自助换绑流程与问题定位</figcaption></figure></div></div></article>
+            <article class="chapter"><header class="read-title"><span class="disclosure-index">E</span><span><strong>用户反馈分析与 AI 流程</strong><small>反馈报告 · 高频问题 · 例会提效</small></span></header><div class="disclosure-body"><p>按问题类型和端别整理用户反馈，输出 Pad 端反馈报告；另搭建双周例会 AI 工作流，自动完成反馈清洗、环比计算和高频诉求提炼。工作流运行 5 期，单期例会材料准备由约 1.5 个工作日缩短至约 20 分钟。</p><div class="artifact-grid two"><figure><a href="assets/pad-feedback-02.png" target="_blank"><img src="assets/pad-feedback-02.png" alt="8 月 Pad 端用户反馈概览" loading="eager" fetchpriority="low"></a><figcaption>反馈分类概览</figcaption></figure><figure><a href="assets/pad-feedback-07.png" target="_blank"><img src="assets/pad-feedback-07.png" alt="Pad 播放功能与音画体验反馈分析" loading="eager" fetchpriority="low"></a><figcaption>播放与音画问题拆解</figcaption></figure><figure><a href="assets/pad-feedback-10.png" target="_blank"><img src="assets/pad-feedback-10-preview.jpg" alt="Pad 账号与并发问题反馈分析" loading="eager" fetchpriority="low"></a><figcaption>账号与并发问题拆解</figcaption></figure><figure><a href="assets/pad-feedback-20.png" target="_blank"><img src="assets/pad-feedback-20.png" alt="小红书 Pad 产品体验反馈细分" loading="eager" fetchpriority="low"></a><figcaption>外部渠道产品体验反馈</figcaption></figure></div></div></article>
+            <article class="chapter"><header class="read-title"><span class="disclosure-index">F</span><span><strong>分享行为数据分析</strong><small>Pingback · SQL · BI 看板</small></span></header><div class="disclosure-body"><p>梳理半屏、横全屏、竖全屏及空间页 4 类分享场景埋点，用 3 组 SQL 定时计算搭建 BI 看板；按内容、频道、渠道、用户画像和页面入口分析分享路径，输出入口前置及关键剧情一键分享方案。</p></div></article>
+          </div>
+        </article>
+        <article class="employer sheet" id="monster" style="--tab:#ff985b"><div class="page-tools"><b><i>02</i> 怪兽沙盒</b><a href="#directory">返回目录 ↑</a></div><div class="employer-head"><div><span>2025.03 — 2025.05</span><h3>怪兽沙盒 <small>用户体验部</small></h3><p>产品经理实习生 · 模型产品、商品导购与创作者生态</p></div></div><div class="disclosures"><article class="chapter"><header class="read-title"><span class="disclosure-index">A</span><span><strong>商品分类页改版</strong><small>分类层级 · 新品筛选 · 快速加购</small></span></header><div class="disclosure-body"><p>重构一级 Tab 与二级分类入口，增加“每月上新”“瑕疵处理”筛选，统一商品卡片信息、售罄态和包邮标签，并设计快速加购流程。</p><div class="artifact-grid two phone-gallery"><figure><a href="assets/monster-category.jpg" target="_blank"><img src="assets/monster-category-preview.jpg" alt="小程序商品分类页每月上新入口" loading="eager" fetchpriority="low"></a><figcaption>商品分类 · 每月上新</figcaption></figure><figure><a href="assets/monster-products.jpg" target="_blank"><img src="assets/monster-products-preview.jpg" alt="小程序商品列表与快速加购入口" loading="eager" fetchpriority="low"></a><figcaption>商品列表 · 快速加购</figcaption></figure></div></div></article><article class="chapter"><header class="read-title"><span class="disclosure-index">B</span><span><strong>接入创作者生态</strong><small>独立页面 · 签约后发布商品</small></span></header><div class="disclosure-body"><p>规划“怪兽生态”独立页面与创作者二级页，设计签约后自行发布商品信息的路径；首批签约 9 位合作创作者，扩展平台商品来源。</p><div class="artifact-grid two phone-gallery"><figure><a href="assets/monster-creators.jpg" target="_blank"><img src="assets/monster-creators-preview.jpg" alt="小程序创作者分类入口" loading="eager" fetchpriority="low"></a><figcaption>怪兽生态 · 创作者分类</figcaption></figure><figure><a href="assets/monster-creator-products.jpg" target="_blank"><img src="assets/monster-creator-products-preview.jpg" alt="小程序创作者商品列表" loading="eager" fetchpriority="low"></a><figcaption>创作者商品专区</figcaption></figure></div></div></article><article class="chapter"><header class="read-title"><span class="disclosure-index">C</span><span><strong>模块化场景模型设计生产</strong><small>场景组合 · 产品原型 · 生产 SOP</small></span></header><div class="disclosure-body"><p>围绕“同底座多场景”玩法调研用户与竞品，提出便利店、公园、车库等街道场景原型；推进模块化底座与组件的设计、打样验证及标准化生产 SOP，支持自由拼接与批量供给。产品从单一场景扩展至 24 种组合，生产周期由约 4 个月缩短至约 2 个月。</p><div class="artifact-grid two model-gallery"><figure><a href="assets/monster-model-street.webp" target="_blank"><img src="assets/monster-model-street.webp" alt="模块化街道场景模型实物" loading="eager" fetchpriority="low"></a><figcaption>街道场景组合</figcaption></figure><figure><a href="assets/monster-model-front.webp" target="_blank"><img src="assets/monster-model-front.webp" alt="模块化场景模型正面" loading="eager" fetchpriority="low"></a><figcaption>模型正面</figcaption></figure><figure><a href="assets/monster-model-back.webp" target="_blank"><img src="assets/monster-model-back.webp" alt="模块化场景模型背面" loading="eager" fetchpriority="low"></a><figcaption>模型背面</figcaption></figure></div></div></article></div></article>
+      </section>
+
+      <section id="projects" class="section personal-projects"><img loading="lazy" decoding="async" class="section-avatar projects-avatar" src="assets/avatar-wave.webp" alt="" aria-hidden="true">
+        <div class="section-heading"><span>PERSONAL PROJECTS</span><h2>项目经历</h2><p>AI 公益工具、文创品牌、内容运营与校园服务。</p></div>
+        <div class="project-list">
+<article class="project-card journal sheet" id="charity" style="--tab:#56cfb9"><div class="page-tools"><b><i>03</i> AI 向善营</b><a href="#directory">返回目录 ↑</a></div>
+  <header class="read-title">
+    
+    <span class="project-summary">
+      <span class="project-role">2026.11 — 2026.12 · 产品负责人</span>
+      <strong>字节跳动｜AI向善营</strong>
+      <small>服务广州市慈善会 · 字节跳动公益支持 · 团队获「最佳方案奖」</small>
+    </span>
+    </header>
+  <div class="case-content">
+    <section id="workbench" aria-label="公益内容生产工作台">
+    <div class="case-heading">
+      <span class="functions">
+        <h4>公益内容生产工作台</h4>
+        <span class="features"><span>条漫生成</span><span>证书制作</span><span>内容审核</span><span>成品导出</span></span>
+      </span>
+      <svg class="notes" viewBox="0 0 110 110" aria-hidden="true">
+        <g transform="rotate(18 40 40)"><path fill="#f2ecfc" d="M12 12L67 8L66 75L13 80Z"/><path fill="white" d="M8 8L63 4L62 69L8 74Z"/><path d="M9 72L13 78M62 69L66 75M17 7L16 72M25 20L53 18M25 27L42 26M34 56L48 29L53 32L39 59L32 63Z"/></g>
+        <path fill="#fff" d="M53 66Q54 103 76 101T99 66Z"/><path d="M99 72Q116 68 104 84L96 86M52 66C52 55 99 55 99 66C100 76 51 76 52 66Z M70 51C64 46 76 43 71 38M82 49Q78 46 84 40 M53 98Q74 108 101 98"/>
+        <path stroke="#ac92c5" d="M68 83Q69 77 75 83Q84 75 82 85L75 92Z"/>
+      </svg>
+    </div>
+    <div class="case-screens">
+      <a class="case-image" href="assets/charity/screen1.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/charity/screen1.webp" alt="工作台首页，点击查看大图"></a>
+      <div class="case-options" role="group" aria-label="切换工作台截图">
+        <button type="button" data-image="1" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11L11 3Q12 2 13 3L22 11M5 9L5 21L10 21L10 15L14 15L14 21L20 20L19 9"/></svg><b>工作台首页</b></button>
+        <button type="button" data-image="3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4L19 3Q21 3 21 5L21 19L4 21Z M4 11L21 10M12 11L11 20M6 8L10 6M15 16L18 13"/></svg><b>条漫创作</b></button>
+        <button type="button" data-image="4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L4 4L3 21L20 21L20 4L16 4M8 6L8 2L15 2L15 6ZM7 13L10 16L16 10"/></svg><b>发布前审核</b></button>
+        <button type="button" data-image="5" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18L3 18L2 4L21 3L21 14M6 8L16 7M6 11L10 11M14 16L13 22L16 20L20 22L19 16M13 14A3.5 3.5 0 1 0 20 14A3.5 3.5 0 1 0 13 14"/></svg><b>捐赠证书</b></button>
+      </div>
+      <a class="case-actions" href="https://37onc1re2cnnk84msqx.traesite.cn/" target="_blank" rel="noopener noreferrer" aria-label="在线体验公益内容生产工作台，在新窗口打开">
+      <span class="invitation">
+        <span class="ink">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="tear" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        <feDropShadow dx=".4" dy="1" stdDeviation=".9" flood-color="#453625" flood-opacity=".18"/>
+      </filter></defs></svg><span class="sketch torn" aria-hidden="true"></span>
+          <img loading="lazy" decoding="async" class="try-lettering" src="assets/charity/try.svg" alt="点我体验">
+        </span>
+        <img loading="lazy" decoding="async" class="try-avatar" src="assets/charity/invite-turn-2x.webp" alt="">
+      </span></a>
+    </div>
+    </section>
+    <div class="project-results">
+      <h4>需求池与优先级</h4>
+      <p>主导广州市慈善会内容运营调研与访谈，建立需求池。结合机构诉求、技术可行性和开发周期，确定团队采用的 P0–P2 优先级。</p>
+      <dl class="priority-list">
+        <div><dt>P0</dt><dd><b>AIGC 内容生产</b>用机构 IP 条漫讲述不便出镜的受助者故事，为捐赠人生成个性化证书。</dd></div>
+        <div><dt>P1</dt><dd><b>内容预审与选题策划</b>优先识别事实、措辞和素材授权风险，辅助运营人员筛选选题。</dd></div>
+        <div><dt>P2</dt><dd><b>多平台改写</b>按渠道调整文案和篇幅，纳入后续迭代。</dd></div>
+      </dl>
+      <h4>公益内容生产工作台</h4>
+      <p>负责产品设计，与团队共同搭建故事包上传、内容创作、证书生成和审核管理四个模块。运营人员可复用机构素材，生成条漫分镜和捐赠证书，通过 30 项规则自动预审与四级人工复核后导出成品。</p>
+      <p class="online-scope">在线版支持文案编辑、审核和导出。AI 出图需配置本地服务及模型密钥。</p>
+      <h4 id="skill-heading">条漫制作 Skill</h4>
+      <p>主导条漫生成模块设计，将自建的条漫制作 Skill 接入工作台。运营人员无需绘画基础，上传故事即可生成分镜脚本，按机构 IP 和画风规范出图，逐格审核、返修并排版为公众号长图。</p>
+      <p>完成 GPT 到即梦 AI 的画风适配，用 4 篇样章验证流程。前三篇由 GPT 出图，《爱蕾行动》由即梦 AI 出图。</p>
+    </div>
+    <div id="comics">
+    <div class="case-stories" data-soft-loop>
+      <a href="assets/charity/story1.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/charity/cover1.webp" alt="">乐善行</a>
+      <a href="assets/charity/story2.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/charity/cover2.webp" alt="">姗姗微心愿</a>
+      <a href="assets/charity/story3.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/charity/cover3.webp" alt="">珠珠医疗</a>
+      <a href="assets/charity/story4.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/charity/cover4.webp" alt="">爱蕾行动</a>
+    </div>
+    </div>
+  </div>
+</article>
+
+
+          <article class="project-card sheet" id="brand-work" style="--tab:#f5a4c5"><div class="page-tools"><b><i>04</i> 独立文创品牌</b><a href="#directory">返回目录 ↑</a></div><header class="read-title"><span class="project-summary"><span class="project-role">2023.10 — 至今 · 品牌负责人</span><strong>独立文创品牌｜盐酥鸭嘎嘣脆</strong><small>品牌定位 · 选品 · 线下展销</small></span></header><div class="project-body"><p>围绕年轻消费者需求确定选品和视觉方向，持续迭代徽章、挂件和纸品；策划满赠与线下展销，累计开展 5 场展销，沉淀 200+ 顾客，营收 4 万+ 元。</p><div class="artifact-grid three brand-gallery"><figure><a href="assets/brand-heart-products.png" target="_blank"><img src="assets/brand-heart-products-preview.jpg" alt="文创品牌爱心挂件实物" loading="eager" fetchpriority="low"></a><figcaption>挂件实物</figcaption></figure><figure><a href="assets/brand-sales-poster.png" target="_blank"><img src="assets/brand-sales-poster-preview.jpg" alt="文创品牌展销海报" loading="eager" fetchpriority="low"></a><figcaption>展销物料</figcaption></figure><figure><a href="assets/brand-badges.png" target="_blank"><img src="assets/brand-badges-preview.jpg" alt="文创品牌徽章实物" loading="eager" fetchpriority="low"></a><figcaption>徽章实物</figcaption></figure><figure><a href="assets/brand-sets.png" target="_blank"><img src="assets/brand-sets-preview.jpg" alt="文创品牌徽章挂件套组" loading="eager" fetchpriority="low"></a><figcaption>产品套组</figcaption></figure><figure><a href="assets/brand-standee.webp" target="_blank"><img src="assets/brand-standee.webp" alt="文创品牌立牌设计" loading="eager" fetchpriority="low"></a><figcaption>立牌设计</figcaption></figure><figure><a href="assets/brand-gift.png" target="_blank"><img src="assets/brand-gift-preview.jpg" alt="文创品牌礼品搭配" loading="eager" fetchpriority="low"></a><figcaption>礼品搭配</figcaption></figure></div></div></article>
+          <article class="project-card sheet" id="xiaohongshu" style="--tab:#b49cf8"><div class="page-tools"><b><i>05</i> 小红书运营</b><a href="#directory">返回目录 ↑</a></div><header class="read-title"><span class="project-summary"><span class="project-role">2022.08 — 至今 · 账号运营</span><strong>小红书内容账号｜盐水焗鸭</strong><small>绘画创作 · 内容运营</small></span></header><div class="project-body"><p>持续发布绘画与视觉内容，粉丝 2000+、获赞 2.4 万+，内容合作营收 5000+ 元。</p><div class="artifact-grid two account-gallery"><figure><a href="assets/xhs-works-1.png" target="_blank"><img src="assets/xhs-works-1-preview.jpg" alt="小红书账号插画作品截图" loading="eager" fetchpriority="low"></a><figcaption>插画内容</figcaption></figure><figure><a href="assets/xhs-works-2.png" target="_blank"><img src="assets/xhs-works-2-preview.jpg" alt="小红书账号文创内容截图" loading="eager" fetchpriority="low"></a><figcaption>文创内容</figcaption></figure></div><a class="xhs-cta" href="https://www.xiaohongshu.com/user/profile/5cf2610e000000001101e98e" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">👉</span> 查看小红书主页 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="project-card sheet" id="lectures" style="--tab:#71c6f1">
+  <div class="page-tools"><b><i>06</i> 学术讲座查询</b><a href="#directory">返回目录 ↑</a></div>
+  <header class="read-title"><span class="project-summary"><span class="project-role">2026.11 — 2026.12 · 校园服务</span>
+    <strong>重庆大学建规院学术讲座查询系统</strong><small>个人记录查询 · 讲座分类统计 · 腾讯文档同步</small></span></header>
+  <div class="project-body">
+    <p>将学院分散在 6 张腾讯文档子表中的讲座签到记录汇总到同一个查询入口。学生通过姓名和学号核对身份后，可查看学术、思政讲座的参与场次，按名称或日期查找记录，并核对 MIS 录入要求。</p>
+    <p>系统已上线，支持电脑和手机查询。每月 1 日、15 日自动同步签到记录，学院沿用原有表格维护数据。</p>
+    <div class="lecture-shots"><figure><a href="assets/lecture-entry.png" target="_blank" rel="noopener"><img src="assets/lecture-entry.png" alt="查询入口 · 姓名与学号核验" width="1280" height="760" loading="lazy"></a><figcaption>查询入口 · 姓名与学号核验</figcaption></figure><figure><a href="assets/lecture-result.png" target="_blank" rel="noopener"><img src="assets/lecture-result.png" alt="参与记录 · 分类统计与筛选（演示数据）" width="1280" height="760" loading="lazy"></a><figcaption>参与记录 · 分类统计与筛选（演示数据）</figcaption></figure></div>
+  </div>
+</article>
+        </div>
+      </section>
+
+      <section id="campus" class="section campus-section"><img loading="lazy" decoding="async" class="section-avatar campus-avatar" src="assets/avatar-cheer.webp" alt="" aria-hidden="true"><div class="section-heading"><span>CAMPUS LEADERSHIP</span><h2>校园工作</h2><p>在校院两级学生组织中负责活动策划、资源协调、宣传制作与现场执行。</p></div><div class="campus-list"><article><div class="campus-side"><span>2025.10 — 至今</span><b>学院 · 学术活动</b></div><div><h3>重庆大学建筑城规学院研团会 · 学术部部长</h3><p>牵头研究生学术活动月、就业分享会、AI 视频创作技能培训等 10 余场活动，累计参与 1000+ 人次；联合土木工程学院、环境与生态学院承办研究生学术年会建筑学分会场，负责方案策划、嘉宾邀约与现场统筹。</p></div></article><article><div class="campus-side"><span>2025.10 — 至今</span><b>校级 · 美育宣传</b></div><div><h3>重庆大学研究生会 · 文化艺术部副部长</h3><p>参与校级美育活动月、花楹文化节、非遗体育文化体验日及扎染交流活动的现场执行，负责海报、易拉宝、拍摄和视频脚本等宣传物料。</p></div></article></div></section>
+
+      <section id="abilities" class="section abilities-section"><img loading="lazy" decoding="async" class="section-avatar abilities-avatar" src="assets/avatar-thinking.webp" alt="" aria-hidden="true"><div class="section-heading"><span>CAPABILITIES</span><h2>个人能力</h2><p>重庆大学建筑学硕士在读。将设计背景中的场景分析与信息组织方法用于产品工作。</p></div><div class="ability-grid"><div><span class="ability-icon" aria-hidden="true"><svg viewBox="-2 -2 74 74"><polygon points="9,2 49,0 58,12 54,35 69,51 56,67 38,53 11,57 0,35"/><path transform="translate(7 7) scale(.86)" d="M36 10C15 3 2 26 13 41C24 55 52 45 49 25Q47 13 36 10ZM41 44L55 60L61 54L46 39M17 28Q29 14 40 28Q29 40 17 28ZM29 25q-5 4 0 6q6 -2 0 -6M53 8l4 -5M55 16l7 -1"/></svg></span><strong>需求分析</strong><small>用户访谈 · 竞品调研</small></div><div><span class="ability-icon" aria-hidden="true"><svg viewBox="-2 -2 74 74"><polygon points="3,9 40,0 47,10 59,3 70,16 55,35 60,61 9,68"/><path transform="translate(7 7) scale(.86)" d="M11 12L39 6L43 16M9 12L14 57L50 54L49 37M17 22L32 18M19 30L25 29M27 44L30 35L53 10L60 16L37 42L27 44M49 15L55 21M31 36L36 41M20 7L22 15"/></svg></span><strong>产品方案</strong><small>PRD · 原型 · 评审</small></div><div><span class="ability-icon" aria-hidden="true"><svg viewBox="-2 -2 74 74"><polygon points="4,5 22,0 41,8 63,3 66,41 56,57 9,68 0,55"/><path transform="translate(7 7) scale(.86)" d="M8 57Q14 40 12 10Q19 3 32 10Q43 16 52 7L51 30Q43 38 30 32Q20 27 13 34M24 18L30 25L42 16M5 58L23 56M34 44L50 44M45 39L51 44L44 49M28 54L40 54"/></svg></span><strong>项目推进</strong><small>开发对接 · 验收</small></div><div><span class="ability-icon" aria-hidden="true"><svg viewBox="-2 -2 74 74"><polygon points="0,6 14,2 24,15 51,0 64,8 68,60 5,66"/><path transform="translate(7 7) scale(.86)" d="M8 8L7 55L59 56M15 47L14 35L21 34L22 48ZM30 48L28 25L36 25L37 48ZM45 47L45 18L53 17L54 47ZM13 24Q20 15 28 17L45 6M37 5L46 5L45 12"/></svg></span><strong>数据分析</strong><small>SQL · Power BI</small></div><div><span class="ability-icon" aria-hidden="true"><svg viewBox="-2 -2 74 74"><polygon points="3,10 41,2 64,4 63,19 51,24 68,53 58,64 10,68 0,54 12,29"/><path transform="translate(7 7) scale(.86)" d="M22 7L42 6M26 8L25 25Q3 51 11 55Q26 59 51 55Q60 53 38 25L37 7M17 38Q25 34 32 39Q39 43 46 38M26 46L26 48M38 47L39 48M12 13L12 25M6 19L18 18M51 7L52 12"/></svg></span><strong>埋点与实验</strong><small>Pingback · A/B 实验</small></div><div><span class="ability-icon" aria-hidden="true"><svg viewBox="-2 -2 74 74"><polygon points="2,19 23,10 30,0 43,3 46,12 65,15 70,48 57,64 5,62"/><path transform="translate(7 7) scale(.86)" d="M10 17Q26 14 52 17L55 47Q33 52 10 48L8 18M32 16L31 10Q22 3 31 3Q40 4 32 10M20 27L20 31M41 26L42 31M25 37Q30 44 37 37M8 26L3 27L4 39L9 38M54 24L60 25L59 38L54 38M16 57L25 56M36 57L48 56"/></svg></span><strong>AI 工作流</strong><small>Agent · Prompt · SOP</small></div></div></section>
+
+      <section id="contact" class="section contact-section"><img loading="lazy" decoding="async" class="section-avatar contact-avatar" src="assets/avatar-hello.webp" alt="" aria-hidden="true"><div class="section-heading"><span>CONTACT & CREATION</span><h2>联系与创作</h2><p>欢迎交流产品工作，也可以看看我持续更新的视觉与内容创作。</p></div><div class="contact-grid"><a href="mailto:15910106326@163.com"><span>电子邮箱</span><strong>15910106326@163.com</strong><i aria-hidden="true">↗</i></a><a href="https://www.xiaohongshu.com/user/profile/5cf2610e000000001101e98e" target="_blank" rel="noopener noreferrer"><span>小红书 · 盐水焗鸭</span><strong>查看个人主页</strong><i aria-hidden="true">↗</i></a></div></section>
+      <footer><div><strong>陈嘉贝</strong><span>期待用清晰的产品方案，让好想法更快落地。</span></div><a href="#top">返回顶部 ↑</a><small>© 2026 陈嘉贝 · 保留所有权利</small></footer>
     </main>
   </div>
-  <script src="intro.js" defer></script>
-</body>
+  
+<script src="pen-trial.js"></script><script>
+(()=>{
+const glyphs={
+ '0':[28,62,99,99,99,99,99,99,99,62,28],
+ '1':[12,28,60,108,12,12,12,12,12,63,63],
+ '4':[6,14,30,54,102,102,127,127,6,6,6],
+ '5':[127,127,96,96,126,127,3,3,99,127,62],
+ '6':[30,62,96,96,124,126,99,99,99,62,28],
+ '+':[0,0,8,8,8,127,8,8,8,0,0]
+};
+function digits(text){
+ let dots='';
+ [...text].forEach((digit,i)=>glyphs[digit].forEach((row,y)=>{
+  for(let x=0;x<7;x++)if(row&(64>>x))dots+='<circle cx="'+(1+x*2+i*17)+'" cy="'+(1+y*2)+'" r=".69"/>';
+ }));
+ return '<svg class="pop" aria-hidden="true" viewBox="0 0 '+(text.length*17-3)+' 22">'+dots+'</svg>';
+}
+function pattern(colors){
+ let circles='';
+ for(let row=0,y=18;y<418;row++,y+=36){
+  for(let col=0,x=284-row%2*30;x>3;col++,x-=60){
+   if(y<36&&Math.abs(x-150)<43)continue;
+   // Half-step grid: horizontal, vertical and both diagonal neighbors differ modulo seven.
+   const color=colors[(row*3+2*col+row%2)%7];
+   circles+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+color+'"/>';
+  }
+ }
+ return '<svg class="confetti" viewBox="0 0 300 422.535" aria-hidden="true">'+circles+'</svg>';
+}
+const doc=document,back=doc.querySelector('.badge-back');
+ const palette=Array.from(doc.querySelectorAll('#directory>a'),a=>a.style.getPropertyValue('--tab'));
+ const yellow=getComputedStyle(doc.querySelector('.nav a:nth-child(3)')).getPropertyValue('--chip').trim();
+ palette.splice(4,0,yellow);
+ back.insertAdjacentHTML('afterbegin',pattern(palette));
+ doc.querySelectorAll('.proof strong').forEach((strong,i)=>{
+  const link=doc.querySelectorAll('.side .nav a')[[0,1,3][i]];
+  strong.style.setProperty('color',getComputedStyle(link).getPropertyValue('--chip'));
+  const node=strong.firstChild,text=node.textContent.trim();
+  if(!text||![...text].every(c=>glyphs[c]))return;
+  const value=doc.createElement('b');
+  value.className='value';
+  node.replaceWith(value);
+  value.append(node);
+  value.insertAdjacentHTML('afterend',digits(text));
+ });
+})();
+</script></body>
 </html>
+
+
+
 
 
 

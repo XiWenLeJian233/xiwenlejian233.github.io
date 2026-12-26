@@ -1,0 +1,17 @@
+@font-face{font-family:Memo;src:url(preview-a.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sanari;src:url(preview-b.woff2) format('woff2');font-display:swap}
+[data-pen=a]{--pen:Memo;--width:1.6}
+[data-pen=b]{--pen:Sanari;--width:2.9}
+.handwriting-line,.ink,.side-copy.speech-bubble{container-type:inline-size}
+.pen-sample,#intro-stage .intro-hi{font-family:var(--pen),sans-serif;font-weight:400;font-style:normal;letter-spacing:0}
+.pen-sample{display:flex;align-items:center;line-height:1.16;justify-content:center;white-space:nowrap}
+.pen-sample svg{height:1em;width:1em;flex:none;stroke:currentColor;stroke-width:var(--width);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.handwriting-greeting .pen-sample{font-size:18.5cqw;color:#18151b;justify-content:start}
+.handwriting-name .pen-sample{font-size:31cqw;color:#695577;justify-content:start}
+.welcome-lines{position:absolute;inset:15% 0 0;display:grid;align-content:center;gap:1.8cqw;color:#6c5a77}
+.welcome-lines .pen-sample{font-size:10.7cqw}
+.welcome-lines .pen-sample+*{font-size:13.4cqw;color:#584565}
+#workbench .ink .pen-sample{font-size:16cqw;color:#533e64;left:5%;top:32%;width:75%}
+#workbench .ink .pen-sample:after{content:'';position:absolute;top:104%;width:84%;height:7%;border-radius:50%;background:#b59cd2}
+[data-pen=a] .welcome-lines .pen-sample {--width:2.45;-webkit-text-stroke:.032em currentColor}
+[data-pen=a] .welcome-lines .pen-sample+* {--width:3.4;-webkit-text-stroke:.052em currentColor}
